@@ -1,0 +1,336 @@
+<html lang="zh-CN">
+ <head> 
+  <meta charset="UTF-8"> 
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"> 
+  <title>小雨分享家</title> 
+  <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: "Microsoft YaHei", sans-serif;
+        }
+        body {
+            padding: 20px;
+            background: 
+                url('http://img5.adesk.com/690a0394ab9725cae3c23bb5?sign=5323da850d829b2473e5580b0746baa4&t=6a5b015f') 
+                center top / cover no-repeat fixed;
+            color: #333;
+        }
+        /* 底层暗化遮罩，防止文字看不清 */
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.12);
+            z-index: -1;
+        }
+        h2 {
+            text-align: center;
+            margin-bottom: 30px;
+            color: #e63946;
+        }
+        .resource-item {
+            background-color: rgba(255, 255, 255, 0.5) !important;
+            backdrop-filter: blur(8px);
+            -webkit-backdrop-filter: blur(8px);
+            padding: 15px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.08);
+        }
+        .resource-item h4 {
+            color: #2d3748;
+            margin-bottom: 8px;
+            font-size: 16px;
+        }
+        .resource-item a {
+            display: block;
+            color: #2196f3;
+            text-decoration: none;
+            margin: 8px 0;
+            word-break: break-all;
+        }
+        .resource-item a:hover {
+            text-decoration: underline;
+        }
+        .resource-item p {
+            font-size: 14px;
+            color: #444;
+            line-height: 1.6;
+        }
+        .tip {
+            color: #222;
+            font-size: 14px;
+            margin-bottom: 30px;
+            text-align: center;
+        }
+        /* 弹窗遮罩层 */
+        .mask {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.7);
+            z-index: 999;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        /* 免责声明弹窗 半透明 */
+        .disclaimer-box {
+            width: 90%;
+            max-width: 450px;
+            background-color: rgba(255, 255, 255, 0.5) !important;
+            backdrop-filter: blur(8px);
+            -webkit-backdrop-filter: blur(8px);
+            border-radius: 10px;
+            padding: 25px 20px;
+        }
+        .disclaimer-box h3 {
+            color: #e63946;
+            margin-bottom: 15px;
+            text-align: center;
+        }
+        .disclaimer-box p {
+            font-size: 14px;
+            line-height: 1.8;
+            color: #333;
+            margin-bottom: 20px;
+            text-align: justify;
+        }
+        .disclaimer-box button {
+            width: 100%;
+            height: 45px;
+            background: #e63946;
+            color: #fff;
+            border: none;
+            border-radius: 6px;
+            font-size: 16px;
+            cursor: pointer;
+        }
+        .disclaimer-box button:hover {
+            background: #d62839;
+        }
+
+        .disclaimer-section {
+            background-color: rgba(255, 255, 255, 0.5) !important;
+            backdrop-filter: blur(8px);
+            -webkit-backdrop-filter: blur(8px);
+            border-radius: 8px;
+            padding: 20px 16px;
+            margin: 40px 0 25px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.08);
+        }
+        .disclaimer-title {
+            text-align: center;
+            color: #e63946;
+            font-size: 1.4rem;
+            font-weight: 600;
+            margin-bottom: 18px;
+        }
+        .disclaimer-content {
+            color: #333;
+            line-height: 1.8;
+            font-size: 14px;
+        }
+        .disclaimer-content p {
+            margin-bottom: 14px;
+        }
+        .disclaimer-content strong {
+            color: #111;
+        }
+        .disclaimer-content ol {
+            padding-left: 22px;
+            margin-bottom: 14px;
+        }
+        .disclaimer-content ol ol {
+            padding-left: 20px;
+            margin-top: 6px;
+        }
+
+        .contact-section {
+            background-color: rgba(255, 255, 255, 0.5) !important;
+            backdrop-filter: blur(8px);
+            -webkit-backdrop-filter: blur(8px);
+            border-radius: 8px;
+            padding: 18px 16px;
+            margin-bottom: 25px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.08);
+            text-align: center;
+        }
+        .contact-title {
+            color: #e63946;
+            font-size: 1.2rem;
+            margin-bottom: 10px;
+        }
+        .contact-desc {
+            color: #333;
+            font-size: 14px;
+            margin-bottom: 8px;
+        }
+             font-size: 16px;
+             font-weight: 500;
+             text-decoration: none;
+         }
+         .contact-email:hover {
+             text-decoration: underline;
+         }
+         .footer-tip {
+             text-align: center;
+             color: #222;
+             font-size: 13px;
+         }
+     </style> 
+  <script src="js/jq.js"></script> 
+ </head> 
+ <body id="v1"> 
+  <div class="mask" id="disclaimerMask"> 
+   <div id="v2" class="disclaimer-box"> 
+    <h3 id="v3">免责声明</h3> 
+    <p id="v4">1. 本页面仅为资源链接整理分享，所有资源均来源于网络，不代表本站立场，版权归原作者及原出处所有。</p> 
+    <p id="v5">2. 本页面分享的资源仅用于个人学习、研究和交流使用，禁止用于商业及非法用途，否则后果自负。</p> 
+    <p id="v6">3. 若资源链接侵犯了您的合法权益，请联系作者及时删除，本站不承担任何直接或间接的法律责任。</p> 
+    <p id="v7">4. 访问本页面链接的用户，均视为已阅读并同意本免责声明的全部内容。</p> 
+    <button id="v8" onclick="closeDisclaimer()">同意并进入</button> 
+   </div> 
+  </div> 
+  <h2 id="v9">专属资源合集</h2> 
+  <p id="v10" class="tip">整理的实用站点，点击即可一键直达。页面内置浏览器打开，不会跳转外部应用
+  官方QQ群:564157511</p> 
+  <div id="v11" class="resource-item"> 
+   <h4 id="v12">无损音乐下载</h4> 
+   <p id="v13">免费下载FLAC/MP3等无损音质音乐，附带歌词文件，免登录无广告</p> 
+   <a id="v14" href="https://flac.music.hi.cn/">https://flac.music.hi.cn/</a> 
+  </div> 
+  <div id="v15" class="resource-item"> 
+   <h4 id="v16">分享阁APP</h4> 
+   <p id="v17">富含多款破解应用</p> 
+   <a id="v18" href="https://wwbqy.lanzoub.com/iodYL44o02ch">https://wwbqy.lanzoub.com/iodYL44o02ch</a> 
+  </div> 
+  <div id="v19" class="resource-item"> 
+   <h4 id="v20">资源宝典</h4> 
+   <p id="v21">聚合学习/娱乐/软件等各类资源，支持高速下载，内置拍照解题、短视频解析</p> 
+   <a id="v22" href="https://bgg.lanzout.com/b0w8frr9e">https://bgg.lanzout.com/b0w8frr9e</a> 
+  </div> 
+  <div id="v23" class="resource-item"> 
+   <h4 id="v24">Z‑Library 镜像站</h4> 
+   <p id="v25">全球最大免费电子书库镜像，可下载中英文图书、期刊、论文，支持多种格式</p> 
+   <a id="v26" href="https://1lib.ee/">https://1lib.ee/</a> 
+  </div> 
+  <div id="v27" class="resource-item"> 
+   <h4 id="v28">片库网</h4> 
+   <p id="v29">免费影视资源站，高清电影、电视剧、动漫、综艺全覆盖，无弹窗可投屏</p> 
+   <a id="v30" href="https://www.pianku.cc/">https://www.pianku.cc/</a> 
+  </div> 
+  <div id="v31" class="resource-item"> 
+   <h4 id="v32">小白软件管家</h4> 
+   <p id="v33">绿色软件合集，免安装、无捆绑，涵盖办公、设计、工具类软件，一键下载</p> 
+   <a id="v34" href="https://www.xiaobaixitong.com/">https://www.xiaobaixitong.com/</a> 
+  </div> 
+  <div id="v35" class="resource-item"> 
+   <h4 id="v36">觅元素</h4> 
+   <p id="v37">免费PNG透明素材库，含节日、植物、图标等素材，无版权可商用</p> 
+   <a id="v38" href="https://www.51yuansu.com/">https://www.51yuansu.com/</a> 
+  </div> 
+  <div id="v39" class="resource-item"> 
+   <h4 id="v40">在线PS工具</h4> 
+   <p id="v41">无需安装Photoshop，网页端实现修图、抠图、海报设计等核心功能，免费使用</p> 
+   <a id="v42" href="https://www.photopea.com/">https://www.photopea.com/</a> 
+  </div> 
+  <div id="v43" class="resource-item"> 
+   <h4 id="v44">短视频解析工具</h4> 
+   <p id="v45">解析抖音、快手、小红书等平台短视频，无水印下载，支持批量解析</p> 
+   <a id="v46" href="https://www.parsevideo.com/">https://www.parsevideo.com/</a> 
+  </div> 
+  <div id="v47" class="resource-item"> 
+   <h4 id="v48">阿里云盘资源搜索</h4> 
+   <p id="v49">聚合阿里云盘各类共享资源，电影、软件、学习资料一键搜索，免费查看</p> 
+   <a id="v50" href="https://www.aliyundrive.cc/">https://www.aliyundrive.cc/</a> 
+  </div> 
+  <div id="v51" class="resource-item"> 
+   <h4 id="v52">免费字体下载站</h4> 
+   <p id="v53">精选上千款免费商用字体，中文字体全覆盖，无版权纠纷，可直接用于设计</p> 
+   <a id="v54" href="https://www.fonts.net.cn/">https://www.fonts.net.cn/</a> 
+  </div> 
+  <div id="v55" class="resource-item"> 
+   <h4 id="v56">软件库</h4> 
+   <p id="v57">上千款免费软件.光压云盘</p> 
+   <a id="v58" href="https://www.guangyapan.com/s/1953679153714401308_ao2P6Q-VQOcjiwYZ/">https://www.guangyapan.com/s/1953679153714401308_ao2P6Q-VQOcjiwYZ/</a> 
+  </div> 
+  <div id="v59" class="disclaimer-section"> 
+   <h2 id="v60" class="disclaimer-title">完整免责声明</h2> 
+   <div id="v61" class="disclaimer-content"> 
+    <p id="v62"><strong id="v63">欢迎您访问本站！</strong></p> 
+    <p id="v64">在您使用本网站所提供的资源及服务之前，请务必仔细阅读并理解本免责声明。您通过本网站获取、下载或使用任何资源的行为，均视为您已阅读、理解并同意接受本免责声明的约束。</p> 
+    <ol id="v65"> 
+     <li id="v66"> <strong id="v67">资源来源与版权说明</strong> 
+      <ol id="v68"> 
+       <li id="v69">本站部分资源来源于网络用户共享或公开渠道收集整理，其版权归原作者或原著作权人所有。</li> 
+       <li id="v70">本站旨在为学习、交流和分享之目的提供平台，不拥有此类资源的合法所有权，也不对资源的准确性、合法性、完整性承担任何责任。</li> 
+       <li id="v71">若您是本网站资源的权利人，认为您的权益受到侵犯，请及时通过本站作者邮箱向我们提交书面通知，我们将在核实后24小时内删除涉嫌侵权的资源。</li> 
+      </ol> </li> 
+     <li id="v72"> <strong id="v73">使用风险与责任</strong> 
+      <ol id="v74"> 
+       <li id="v75"><strong id="v76">仅供学习研究</strong>：本站所有资源仅供个人学习、研究或欣赏使用，禁止用于任何商业用途。请在下载后24小时内删除，如需商用，请购买正版授权。</li> 
+       <li id="v77"><strong id="v78">用户自担风险</strong>：您理解并同意，您下载或使用任何资源的行为纯属个人自愿，由此产生的任何风险（包括但不限于计算机病毒感染、数据丢失、硬件损坏或法律纠纷）将由您自行承担，本站及运营方不承担任何直接或间接的法律责任。</li> 
+       <li id="v79"><strong id="v80">软件/工具类资源</strong>：对于涉及破解、补丁、注册机或修改版的软件，我们不对其稳定性和安全性作任何保证。使用此类工具可能导致原软件功能异常或触发安全软件报毒，请用户谨慎判断并自行承担后果。</li> 
+      </ol> </li> 
+     <li id="v81"> <strong id="v83">外部链接与第三方内容</strong> 
+      <ol id="v83"> 
+       <li id="v84">本站内容可能包含指向第三方网站的链接（例如网盘下载地址）。由于我们无法控制这些网站的资源存续状态及内容，对于任何第三方网站提供的信息、服务或产品的可靠性、时效性，本站不承担任何责任。</li> 
+       <li id="v85">网由于我们无法控制这些网站的资源存续状态及内容，对于任何第三方网站提供的信息、服务或产品的可靠性、时效性，本站不承担任何责任。</li> 
+       <li id="v86">网盘链接容易失效，请用户及时保存。若链接失效，本站不承担补发义务，但可能会根据用户反馈尝试更新。</li> 
+      </ol> </li> 
+     <li id="v87"> <strong id="v88">网站运营免责</strong> 
+      <ol id="v89"> 
+       <li id="v90">本站有权随时修改或更新本免责声明的任何条款，无需另行通知。修改后的声明一经公布即生效。</li> 
+       <li id="v91">如因不可抗力、网络攻击、系统维护或政府管制等原因导致网站无法访问或资源丢失，本站不承担任何责任。</li> 
+      </ol> </li> 
+     <li id="v92"> <strong id="v93">适用法律</strong> <p id="v94" style="margin-top: 8px; margin-bottom: 0;">本免责声明的解释、效力及纠纷的解决，均适用中华人民共和国法律。</p> </li> 
+    </ol> 
+   </div> 
+  </div> 
+  <div id="v95" class="contact-section"> 
+   <h3 id="v96" class="contact-title">作者联系邮箱</h3> 
+   <p id="v97" class="contact-desc">侵权投诉、商务合作、链接失效反馈、问题咨询，均可通过以下邮箱联系</p> 
+   <a id="v98" href="mailto:mzs666666_2023@qq.com" class="contact-email">mzs666666_2023@qq.com</a> 
+  </div> 
+  <div id="v99" class="footer-tip"> 
+   <p id="v100">点击链接将在APP内置浏览器加载 | 点击邮箱可直接发起邮件沟通
+   QQ官方交流群:564157511</p> 
+  </div> 
+  <script>
+         function closeDisclaimer() {
+    document.getElementById("disclaimerMask").style.display = "none";
+    const bgm = document.getElementById("bgMusic");
+    bgm.volume = 0.4;
+    bgm.play().catch(err=>{
+        console.log("音频加载失败",err)
+    });
+}
+         window.onbeforeunload = function() {
+             if (document.getElementById("disclaimerMask").style.display !== "none") {
+                 return "请先同意免责声明再进行其他操作！";
+             }
+         }
+         //拦截所有外链，内置页面打开
+         document.addEventListener('DOMContentLoaded', function(){
+             const allA = document.querySelectorAll('a');
+             allA.forEach(function(a){
+                 if(a.href.startsWith('mailto:')) return;
+                 a.removeAttribute('target');
+                 a.addEventListener('click', function(e){
+                     e.preventDefault();
+                     const url = this.href;
+                     window.location.href = url;
+                 })
+             })
+         })
+     </script>o&gt;  
+ </body>
+</html>
