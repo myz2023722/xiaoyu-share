@@ -12,9 +12,9 @@
         }
         body {
             padding: 20px;
-            background: 
-                url('http://img5.adesk.com/690a0394ab9725cae3c23bb5?sign=5323da850d829b2473e5580b0746baa4&t=6a5b015f') 
-                center top / cover no-repeat fixed;
+            background:
+                linear-gradient(165deg, #24313f 0%, #3a4d60 42%, #5d7387 78%, #8195a6 100%)
+                center / cover no-repeat fixed;
             color: #333;
         }
         /* 底层暗化遮罩，防止文字看不清 */
@@ -185,10 +185,28 @@
              color: #222;
              font-size: 13px;
          }
+        .bgm-btn {
+            position: fixed;
+            right: 14px;
+            bottom: 14px;
+            z-index: 998;
+            width: 46px;
+            height: 46px;
+            border: none;
+            border-radius: 50%;
+            background: rgba(230, 57, 70, 0.9);
+            color: #fff;
+            font-size: 18px;
+            line-height: 46px;
+            text-align: center;
+            cursor: pointer;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.3);
+        }
      </style> 
-  <script src="js/jq.js"></script> 
  </head> 
  <body id="v1"> 
+  <audio id="bgMusic" src="assets/bgm.m4a" loop preload="auto"></audio> 
+  <button class="bgm-btn" id="bgmBtn" type="button" title="背景音乐 开/关">♪</button> 
   <div class="mask" id="disclaimerMask"> 
    <div id="v2" class="disclaimer-box"> 
     <h3 id="v3">免责声明</h3> 
@@ -262,6 +280,88 @@
    <p id="v57">上千款免费软件.光压云盘</p> 
    <a id="v58" href="https://www.guangyapan.com/s/1953679153714401308_ao2P6Q-VQOcjiwYZ/">https://www.guangyapan.com/s/1953679153714401308_ao2P6Q-VQOcjiwYZ/</a> 
   </div> 
+  <h2 id="v101">实用工具（新增）</h2> 
+  <div class="resource-item"> 
+   <h4>Nexkits 在线工具站</h4> 
+   <p>图片压缩、尺寸调整、WebP/HEIC/JPG 互转等 16 个工具，免登录即开即用</p> 
+   <a href="https://nexkits.com/">https://nexkits.com/</a> 
+  </div> 
+  <div class="resource-item"> 
+   <h4>365 工具箱</h4> 
+   <p>JSON 转换与对比、正则测试、Hash 计算、Cron 解析等开发者小工具，全部本地运行不上传</p> 
+   <a href="https://www.toolbox365.cn/">https://www.toolbox365.cn/</a> 
+  </div> 
+  <div class="resource-item"> 
+   <h4>FreeConvertAll</h4> 
+   <p>图片/音频/视频/文本格式转换，在浏览器本地完成，文件不上传服务器</p> 
+   <a href="https://freeconvertall.org/">https://freeconvertall.org/</a> 
+  </div> 
+  <div class="resource-item"> 
+   <h4>Lean Image Tools</h4> 
+   <p>AI 图片放大、去背景、证件照制作、图片压缩，无需上传</p> 
+   <a href="https://www.leanimg.com/zh">https://www.leanimg.com/zh</a> 
+  </div> 
+  <div class="resource-item"> 
+   <h4>123PhotoTool</h4> 
+   <p>在线照片工具合集，裁剪、压缩、格式转换、去背景、拼图</p> 
+   <a href="https://123phototool.com/zh-CN/">https://123phototool.com/zh-CN/</a> 
+  </div> 
+  <div class="resource-item"> 
+   <h4>iLovePDF</h4> 
+   <p>PDF 合并、拆分、压缩、转 Word/图片，浏览器内完成</p> 
+   <a href="https://www.ilovepdf.com/zh-cn">https://www.ilovepdf.com/zh-cn</a> 
+  </div> 
+  <div class="resource-item"> 
+   <h4>TinyPNG 图片压缩</h4> 
+   <p>PNG/JPG/WebP 智能压缩，肉眼几乎无差别地减小体积，支持批量</p> 
+   <a href="https://tinypng.com/">https://tinypng.com/</a> 
+  </div> 
+  <div class="resource-item"> 
+   <h4>Convertio 格式转换</h4> 
+   <p>支持数百种格式互转：音频、视频、文档、电子书、图片</p> 
+   <a href="https://convertio.co/zh/">https://convertio.co/zh/</a> 
+  </div> 
+  <div class="resource-item"> 
+   <h4>阿里 Iconfont 矢量图标库</h4> 
+   <p>国内最大的图标素材库，可在线调色、下载 SVG/PNG 或字体包</p> 
+   <a href="https://www.iconfont.cn/">https://www.iconfont.cn/</a> 
+  </div> 
+  <div class="resource-item"> 
+   <h4>Lucide 开源图标库</h4> 
+   <p>MIT 协议的线性图标集，可直接复制 SVG 代码用于网页与 APP</p> 
+   <a href="https://lucide.dev/">https://lucide.dev/</a> 
+  </div> 
+  <div class="resource-item"> 
+   <h4>草料二维码</h4> 
+   <p>免费生成二维码、活码，可绑定网址、文本、名片并统计扫码量</p> 
+   <a href="https://cli.im/">https://cli.im/</a> 
+  </div> 
+  <h2 id="v102">学习资源（新增）</h2> 
+  <div class="resource-item"> 
+   <h4>中国国家图书馆</h4> 
+   <p>中华古籍资源库、民国图书等数字资源，免注册登录即可在线阅览</p> 
+   <a href="https://www.nlc.cn/">https://www.nlc.cn/</a> 
+  </div> 
+  <div class="resource-item"> 
+   <h4>古诗文网</h4> 
+   <p>古诗文原文、注释、译文与赏析，按朝代、作者、教材版本分类</p> 
+   <a href="https://www.gushiwen.cn/">https://www.gushiwen.cn/</a> 
+  </div> 
+  <div class="resource-item"> 
+   <h4>汉典</h4> 
+   <p>汉字字形、读音、释义、部首笔顺查询，古籍与词语释义也可查</p> 
+   <a href="https://www.zdic.net/">https://www.zdic.net/</a> 
+  </div> 
+  <div class="resource-item"> 
+   <h4>中国大学 MOOC</h4> 
+   <p>高校课程免费旁听，覆盖计算机、理工、外语、考研等方向</p> 
+   <a href="https://www.icourse163.org/">https://www.icourse163.org/</a> 
+  </div> 
+  <div class="resource-item"> 
+   <h4>学堂在线</h4> 
+   <p>清华大学发起的慕课平台，可免费学习国内外高校课程</p> 
+   <a href="https://www.xuetangx.com/">https://www.xuetangx.com/</a> 
+  </div> 
   <div id="v59" class="disclaimer-section"> 
    <h2 id="v60" class="disclaimer-title">完整免责声明</h2> 
    <div id="v61" class="disclaimer-content"> 
@@ -305,11 +405,31 @@
    QQ官方交流群:564157511</p> 
   </div> 
   <script>
+         var bgm = document.getElementById("bgMusic");
+         var bgmBtn = document.getElementById("bgmBtn");
+         function syncBgmBtn() {
+             bgmBtn.textContent = bgm.paused ? "♪" : "Ⅱ";
+             bgmBtn.title = bgm.paused ? "播放背景音乐" : "关闭背景音乐";
+         }
+         bgm.volume = 0.4;
+         bgm.addEventListener("play", syncBgmBtn);
+         bgm.addEventListener("pause", syncBgmBtn);
+         bgmBtn.addEventListener("click", function () {
+             if (bgm.paused) {
+                 bgm.play().catch(function (err) { console.log("音频播放被拦截", err); });
+             } else {
+                 bgm.pause();
+             }
+         });
+         // 浏览器允许静默前的自动播放则直接响；被拦截就等用户第一次点击
+         bgm.play().catch(function (err) {
+             console.log("自动播放被浏览器拦截，等待用户交互", err);
+         });
+         syncBgmBtn();
+
          function closeDisclaimer() {
     document.getElementById("disclaimerMask").style.display = "none";
-    const bgm = document.getElementById("bgMusic");
-    bgm.volume = 0.4;
-    bgm.play().catch(err=>{
+    bgm.play().catch(function(err){
         console.log("音频加载失败",err)
     });
 }
