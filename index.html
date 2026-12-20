@@ -33,6 +33,19 @@
             margin-bottom: 30px;
             color: #e63946;
         }
+        .video-card {
+            margin-bottom: 25px;
+            border-radius: 10px;
+            overflow: hidden;
+            background: #000;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.25);
+            line-height: 0;
+        }
+        .video-card video {
+            display: block;
+            width: 100%;
+            height: auto;
+        }
         .resource-item {
             background-color: rgba(255, 255, 255, 0.5) !important;
             backdrop-filter: blur(8px);
@@ -217,6 +230,11 @@
     <button id="v8" onclick="closeDisclaimer()">同意并进入</button> 
    </div> 
   </div> 
+  <div class="video-card">
+   <video id="openingVideo" src="assets/opening.mp4" poster="assets/opening-poster.jpg"
+          autoplay muted loop playsinline controls preload="metadata"
+          webkit-playsinline x5-playsinline></video>
+  </div>
   <h2 id="v9">专属资源合集</h2> 
   <p id="v10" class="tip">整理的实用站点，点击即可一键直达。页面内置浏览器打开，不会跳转外部应用
   官方QQ群:564157511</p> 
@@ -407,6 +425,7 @@
   <script>
          var bgm = document.getElementById("bgMusic");
          var bgmBtn = document.getElementById("bgmBtn");
+         var openingVideo = document.getElementById("openingVideo");
          function syncBgmBtn() {
              bgmBtn.textContent = bgm.paused ? "♪" : "Ⅱ";
              bgmBtn.title = bgm.paused ? "播放背景音乐" : "关闭背景音乐";
@@ -416,22 +435,32 @@
          bgm.addEventListener("pause", syncBgmBtn);
          bgmBtn.addEventListener("click", function () {
              if (bgm.paused) {
+                 if (openingVideo) { openingVideo.muted = true; }   // 同时只留一个声源
                  bgm.play().catch(function (err) { console.log("音频播放被拦截", err); });
              } else {
                  bgm.pause();
              }
          });
-         // 浏览器允许静默前的自动播放则直接响；被拦截就等用户第一次点击
-         bgm.play().catch(function (err) {
-             console.log("自动播放被浏览器拦截，等待用户交互", err);
-         });
+         // 页面加载时视频先静音自动播放（浏览器允许），有声音的播放要等一次用户手势
+         if (openingVideo) {
+             var vp = openingVideo.play();
+             if (vp && vp.catch) { vp.catch(function () { console.log("视频自动播放被拦截"); }); }
+         }
          syncBgmBtn();
 
          function closeDisclaimer() {
     document.getElementById("disclaimerMask").style.display = "none";
-    bgm.play().catch(function(err){
-        console.log("音频加载失败",err)
-    });
+    // 这次点击是合法的用户手势，此时给视频开声音才不会被浏览器拦
+    if (openingVideo) {
+        openingVideo.muted = false;
+        var p = openingVideo.play();
+        if (p && p.catch) {
+            p.catch(function () { openingVideo.muted = true; });
+        }
+        if (!bgm.paused) { bgm.pause(); }
+    } else {
+        bgm.play().catch(function(err){ console.log("音频加载失败",err) });
+    }
 }
          window.onbeforeunload = function() {
              if (document.getElementById("disclaimerMask").style.display !== "none") {
